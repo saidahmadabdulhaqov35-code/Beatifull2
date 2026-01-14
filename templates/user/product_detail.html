@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{{ product.name }}</h2>
+<img src="{{ product.image.url }}" width="300">
+<p>{{ product.description }}</p>
+<b>{{ product.price }} so'm</b>
+
+<hr>
+
+<h4>Izohlar ({{ comments.count }})</h4>
+
+{% for comment in comments %}
+  <form method="post" action="{% url 'add_comment' product.id %}">
+    {% csrf_token %}
+    <textarea name="text"></textarea>
+    <button>Yuborish</button>
+</form>
+{% empty %}
+    <p>Hozircha izoh yo‘q</p>
+{% endfor %}
+
+<hr>
+
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'add_comment' product.id %}">
+    {% csrf_token %}
+    <textarea name="text" rows="3" class="form-control" placeholder="Izoh yozing..."></textarea>
+    <br>
+    <button class="btn btn-dark">Yuborish</button>
+</form>
+{% else %}
+<p>Izoh qoldirish uchun <a href="{% url 'login' %}">login</a> qiling</p>
+{% endif %}
+
+{% endblock %}

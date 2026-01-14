@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <!-- Orqaga tugmasi -->
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm mb-3">
+                        ← Orqaga
+                    </a>
+
+                    <!-- Profil sarlavhasi -->
+                    <div class="text-center mb-4">
+                        {% if profile.foto %}
+                            <img src="{{ profile.foto.url }}"
+                                 class="rounded-circle mb-3 border"
+                                 width="130" height="130"
+                                 style="object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'img/default-avatar.png' %}"
+                                 class="rounded-circle mb-3 border"
+                                 width="130" height="130">
+                        {% endif %}
+
+                        <h4 class="fw-bold mb-0">
+                            {{ profile.ism }} {{ profile.familya }}
+                        </h4>
+                        <small class="text-muted">
+                            @{{ user.username }}
+                        </small>
+                    </div>
+
+                    <hr>
+
+                    <!-- Account ma'lumotlari -->
+                    <h5 class="mb-3">👤 Account ma’lumotlari</h5>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Username:</div>
+                        <div class="col-sm-8">{{ user.username }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Email:</div>
+                        <div class="col-sm-8">{{ user.email }}</div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Profile ma'lumotlari -->
+                    <h5 class="mb-3">📄 Shaxsiy ma’lumotlar</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Ism:</div>
+                        <div class="col-sm-8">{{ profile.ism }}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Familiya:</div>
+                        <div class="col-sm-8">{{ profile.familya }}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Tug‘ilgan sana:</div>
+                        <div class="col-sm-8">
+                            {{ profile.tug_sana|date:"d.m.Y" }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Telefon:</div>
+                        <div class="col-sm-8">{{ profile.nomer }}</div>
+                    </div>
+
+                    {% if profile.bio %}
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold">Bio:</div>
+                        <div class="col-sm-8">{{ profile.bio }}</div>
+                    </div>
+                    {% endif %}
+
+                    <hr>
+
+                    <!-- Tugmalar -->
+                    <div class="d-flex flex-wrap gap-2 justify-content-between">
+                        <div>
+                            <a href="{% url 'profile_edit' %}" class="btn btn-primary">
+                                ✏️ Tahrirlash
+                            </a>
+                        </div>
+
+                        <div>
+                            <a href="{% url 'password_change2' %}" class="btn btn-warning">
+                                🔒 Parolni o‘zgartirish
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

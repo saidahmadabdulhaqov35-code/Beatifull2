@@ -42,8 +42,8 @@
                <div id="mySidenav" class="sidenav">
                   <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
                   <a href="{% url 'index' %}">Home</a>
-                  <a href="{% url 'product' %}">Products</a>
-                  <a href="{% url 'about' %}">About</a>
+                  <a href="{% url 'products' %}">Products</a>
+                  <a href="{% url 'haqida' %}">About</a>
                   <a href="{% url 'client' %}">Client</a>
                   <a href="{% url 'contact' %}">Contact</a>
                </div>
@@ -52,9 +52,17 @@
                <form class="form-inline ">
                   <div class="login_text">
                      <ul>
-                        <li><a href="#"><img src="{% static 'images/user-icon.png' %}"></a></li>
-                        <li><a href="#"><img src="{% static 'images/bag-icon.png' %}"></a></li>
-                        <li><a href="#"><img src="{% static 'images/search-icon.png' %}"></a></li>
+                         {% if request.user.is_authenticated %}
+                         <li><a class="text-dark" href="{% url 'profile' %}">Profile</a></li>
+                        <li><a href="{% url 'logout' %}"><img src="{% static 'images/user-icon.png' %}"></a></li>
+                         {% else %}
+                         <li><a href="{% url 'login' %}"><img src="{% static 'images/user-icon.png' %}"></a></li>
+
+                        <li><a class="text-dark" href="{% url 'register' %}">Sign up</a></li>
+                         {% endif %}
+                         <li><a href=""><img src="{% static 'images/bag-icon.png' %}"></a></li>
+                         <li><a href=""><img src="{% static 'images/search-icon.png' %}"></a></li>
+
                      </ul>
                   </div>
                </form>

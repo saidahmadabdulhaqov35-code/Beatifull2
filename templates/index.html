@@ -30,17 +30,17 @@
          <div class="container">
             <div class="row">
                <div class="col-sm-12">
-                  <h1 class="product_taital">Bizning go‘zallik do‘konimiz haqida</h1>
+                  <h1 class="product_taital"> do'konimizda bor narsalar </h1>
                   <p class="product_text">Mehnat va og‘riqlar bilan bog‘liq turli noqulayliklarga duch kelinadi. Eng kichik foydaga erishish uchun ham inson harakat qiladi. Hech kim o‘zini bekorga qiynamaydi, agar bu mehnat oxir-oqibat biror foyda yoki natija bermasa.</p>
                </div>
             </div>
             <div class="product_section_2 layout_padding">
                <div class="row">
-                  {% for x in product %}
+                  {% for x in products %}
                   <div class="col-lg-3 col-sm-6">
                      <div class="product_box">
                         <a href="{% url 'detail' x.id %}"><h4 class="bursh_text">{{x.name}} {{x.id}}</h4></a>
-                        <p class="lorem_text">{x.text}}</p>
+                        <p class="lorem_text">{{x.text}}</p>
                         <img src="{{x.img.url}}" class="image_1">
                         <div class="btn_main">
                            <div class="buy_bt">
@@ -49,7 +49,7 @@
                                  <li><a href="#">Buy Now</a></li>
                               </ul>
                            </div>
-                           <h3 class="price_text">Price $30</h3>
+                           <h3 class="price_text">Price $667</h3>
                         </div>
                      </div>
                   </div>

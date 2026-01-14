@@ -2,110 +2,129 @@
 
 {% block content %}
 <style>
-    .detail-wrapper {
+    .detail-hero {
         width: 100%;
-        background-color: #fbf4ef;
-        padding: 90px 0;
+        background: #fbefef;
+        padding: 100px 0;
     }
 
-    .detail-container {
-        max-width: 1200px;
+    .detail-wrapper {
+        max-width: 1300px;
         margin: auto;
         display: flex;
         align-items: center;
-        gap: 70px;
-        padding: 0 30px;
+        gap: 80px;
+        padding: 0 40px;
     }
 
-    .detail-text {
+    .detail-left {
         flex: 1;
     }
 
-    .detail-text h1 {
+    .detail-left h1 {
         font-family: "Playfair Display", serif;
-        font-size: 52px;
+        font-size: 64px;
         font-weight: 400;
         margin-bottom: 15px;
-        color: #111;
+        color: rgba(17, 17, 17, 0.2);
     }
 
-    .detail-text p {
+    .detail-left p {
         font-size: 18px;
         line-height: 1.7;
         color: #444;
         max-width: 420px;
-        margin-bottom: 25px;
+        margin-bottom: 30px;
     }
 
     .detail-price {
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 600;
-        margin-bottom: 30px;
+        margin-bottom: 35px;
         color: #000;
     }
 
     .detail-btn {
         display: inline-block;
-        padding: 12px 34px;
+        padding: 14px 40px;
         background-color: #111;
         color: #fff;
         text-decoration: none;
         font-size: 14px;
         letter-spacing: 1px;
         border-radius: 4px;
-        transition: 0.2s;
+        transition: 0.2s ease;
     }
 
     .detail-btn:hover {
         opacity: 0.85;
     }
 
-    .detail-image {
+    .detail-right {
         flex: 1;
         display: flex;
         justify-content: center;
     }
 
-    .detail-image img {
+    .detail-right img {
         width: 100%;
-        max-width: 420px;
-        border-radius: 10px;
+        max-width: 480px;
+        border-radius: 12px;
         object-fit: cover;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.15);
     }
 
-    @media (max-width: 768px) {
-        .detail-container {
+    @media (max-width: 900px) {
+        .detail-wrapper {
             flex-direction: column;
             text-align: center;
         }
 
-        .detail-text p {
-            margin: auto auto 25px;
+        .detail-left p {
+            margin: auto auto 30px;
         }
     }
 </style>
 
-<div class="detail-wrapper">
-    <div class="detail-container">
+<section class="detail-hero">
+    <div class="detail-wrapper">
 
         <!-- LEFT -->
-        <div class="detail-text">
+        <div class="detail-left">
             <h1>{{ p.name }}</h1>
             <p>{{ p.text }}</p>
 
             <div class="detail-price">
-                ${{ p.price }}
+                {{ p.narx }} so‘m
             </div>
-
-            <a href="{% url 'index' %}" class="detail-btn">Orqaga</a>
         </div>
 
         <!-- RIGHT -->
-        <div class="detail-image">
+        <div class="detail-right">
             <img src="{{ p.img.url }}" alt="{{ p.name }}">
         </div>
 
     </div>
-</div>
+</section>
+
+<!-- COMMENTS -->
+<section class="comment-section">
+    <h3>Izohlar</h3>
+
+    {% for comment in comments %}
+        <div class="comment-box">
+            <p>{{ comment.text }}</p>
+        </div>
+    {% empty %}
+        <p>Hozircha izohlar yo‘q</p>
+    {% endfor %}
+
+    <form method="post" class="comment-form">
+        {% csrf_token %}
+        {{ form.text }}
+        <button type="submit">Yuborish</button>
+    </form>
+</section>
+
+
 {% endblock %}

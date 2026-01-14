@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Yangi mahsulot{% endblock %}
+{% block content %}
+<style>
+    .container {
+        max-width: 720px;
+        margin: 60px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .container h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .field input,
+    .field textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+        border-color: #000;
+    }
+
+    textarea {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+
+    .btn {
+        padding: 10px 26px;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-save {
+        background: #000;
+        color: #fff;
+    }
+
+    .btn-back {
+        background: #eaeaea;
+        text-decoration: none;
+        color: #000;
+        display: flex;
+        align-items: center;
+    }
+
+    .error {
+        color: red;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+</style>
+
+<div class="container">
+    <h2>Yangi mahsulot qo‘shish</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="field">
+            <label>Nomi</label>
+            {{ form.name }}
+            <div class="error">{{ form.name.errors }}</div>
+        </div>
+
+        <div class="field">
+            <label>Matn</label>
+            {{ form.text }}
+            <div class="error">{{ form.text.errors }}</div>
+        </div>
+
+        <div class="field">
+            <label>Rasm</label>
+            {{ form.image }}
+            <div class="error">{{ form.image.errors }}</div>
+        </div>
+
+        <div class="field">
+            <label>Narx</label>
+            {{ form.price }}
+            <div class="error">{{ form.price.errors }}</div>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-back">⬅️ Orqaga</a>
+            <button type="submit" class="btn btn-save">💾 Saqlash</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
